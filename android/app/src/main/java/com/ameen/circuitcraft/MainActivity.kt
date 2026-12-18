@@ -157,6 +157,37 @@ private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
     }
 }
 
+private fun componentExplanations(raw: String): String {
+    return raw.lines().filter { it.startsWith("•") }.joinToString("\n\n") { line ->
+        val name = line.substringAfter("×").substringBefore("—").trim()
+        val n = name.lowercase()
+        val explanation = when {
+            "arduino uno" in n -> "Main controller board: runs the sketch and provides input/output pins."
+            "led" in n -> "Light output with polarity. Long leg is usually anode (+); short leg is cathode (−). Use a current-limiting resistor."
+            "resistor" in n -> "Limits current or divides voltage. Check its resistance and power rating."
+            "breadboard" in n -> "Solderless prototyping board. Internal strips connect groups of holes."
+            "jumper" in n || "wire" in n -> "Connecting wire used to link board pins and components."
+            "ultrasonic" in n -> "Distance sensor that measures the echo time of an ultrasonic pulse."
+            "servo" in n -> "Position-controlled motor. Check its voltage/current needs and common ground."
+            "motor" in n -> "Actuator; use a correctly rated driver and never power it directly from a GPIO pin."
+            "sensor" in n -> "Detects a physical condition and sends a signal to the controller."
+            "esp32" in n -> "Wi-Fi/Bluetooth microcontroller family. Pin capabilities vary by board."
+            "camera" in n -> "Captures image frames for processing; check the host board's camera interface."
+            "raspberry pi" in n -> "Small single-board computer that can run Linux and Python."
+            "relay" in n -> "Electrically controlled switch. Use a rated driver/isolated module."
+            "solar panel" in n -> "Converts light into electrical energy; match it to a suitable charge controller."
+            else -> "Check this exact component model's datasheet for its function, pinout, voltage and current limits."
+        }
+        name + ": " + explanation
+    }
+}
+
+private fun numberedPinSteps(raw: String): String {
+    val lines = raw.lines().filter { it.trim().startsWith("•") }
+    if (lines.isEmpty()) return "Exact pin-by-pin wiring has not been verified for the selected hardware. Check the module datasheets before connecting."
+    return lines.mapIndexed { index, line -> (index + 1).toString() + ". " + line.trim().removePrefix("•").trim() }.joinToString("\n")
+}
+
 @Composable
 private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -> Unit) {
     val uriHandler = LocalUriHandler.current
@@ -167,7 +198,9 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
         if (project.title == "Arduino LED Blink") {
             InfoPanel("What you will build", "A red LED connected to Arduino UNO pin D8 will blink: 0.5 seconds ON and 0.5 seconds OFF.")
             InfoPanel("Components and observed prices", "1 × UNO R3 compatible board with cable — ₹280\n1 × red 5 mm LED — ₹1.80\n1 × 220 Ω, ¼ W resistor — ₹2\n1 × 400-point breadboard — ₹50\n2 × jumper wires (10-piece set price) — ₹15\n\nObserved item subtotal: about ₹348.80. Shipping and final checkout prices may vary. Check seller links before buying.")
-            InfoPanel("Pin-to-pin wiring", "UNO D8 → 220 Ω resistor → LED long leg (anode +)\nLED short leg (cathode −) → UNO GND\n\nNever connect the LED directly without the series resistor.")
+            InfoPanel("About each item", "Arduino UNO: controller board that runs the sketch.\n\nLED: light output; long leg is usually anode (+), short leg cathode (−).\n\n220 Ω resistor: limits current to protect the LED.\n\nBreadboard: holds components without soldering.\n\nJumper wires: make electrical connections.")
+            InfoPanel("Pin connections — step by step", "1. UNO digital pin D8 → one end of the 220 Ω resistor.\n2. Other end of resistor → LED long leg (anode +).\n3. LED short leg (cathode −) → UNO GND.\n4. Check polarity and resistor placement before connecting USB.")
+            InfoPanel("Pin-to-pin wiring", "D8 → 220 Ω resistor → LED anode (+)\nLED cathode (−) → GND\n\nNever connect the LED directly without the series resistor.")
             InfoPanel("Circuit diagram", "D8 ──[220 Ω]──|>|── GND\n                 LED\n\nThe separate SVG wiring diagram is included in the project repository.")
             InfoPanel("Arduino UNO code", "const byte LED_PIN = 8;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);\n  delay(500);\n  digitalWrite(LED_PIN, LOW);\n  delay(500);\n}")
             InfoPanel("How to build", "1. Disconnect USB power.\n2. Place the LED across the breadboard centre gap.\n3. Connect D8 to one side of the 220 Ω resistor.\n4. Connect the resistor's other side to the LED long leg.\n5. Connect the LED short leg to GND.\n6. Check polarity and all rows.\n7. Connect UNO by USB.\n8. Select Arduino Uno and the correct port in Arduino IDE.\n9. Upload the code. The LED should blink continuously.")
@@ -177,8 +210,10 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
             Text("Video: https://www.youtube.com/embed/eHD_6CdTHKU", color = Color.LightGray, fontSize = 11.sp)
         } else {
             if(project.id.isNotBlank()) Text("Project ID: " + project.id + " • " + project.buildTime + " min", color=Color.Gray,fontSize=11.sp)
-            if(project.components.isNotBlank()) InfoPanel("Components",project.components)
-            if(project.wiring.isNotBlank()) InfoPanel("Wiring concept",project.wiring)
+            if(project.components.isNotBlank()) InfoPanel("Components and quantities",project.components)
+            if(project.components.isNotBlank()) InfoPanel("About each item",componentExplanations(project.components))
+            if(project.wiring.isNotBlank()) InfoPanel("Pin connections — step by step",numberedPinSteps(project.wiring))
+            if(project.wiring.isNotBlank()) InfoPanel("Circuit wiring overview",project.wiring)
             if(project.steps.isNotBlank()) InfoPanel("Build steps",project.steps)
             if(project.arduinoCode!=null) InfoPanel("Arduino code",project.arduinoCode)
             if(project.pythonCode!=null) InfoPanel("Python code",project.pythonCode)
