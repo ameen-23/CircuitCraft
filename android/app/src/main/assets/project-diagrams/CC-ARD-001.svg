@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" rx="28" fill="#101713"/>
+<text x="60" y="70" fill="#31D17C" font-family="Arial,sans-serif" font-size="34" font-weight="700">CIRCUITCRAFT • CC-ARD-001</text>
+<text x="60" y="115" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="27" font-weight="700">Arduino UNO LED Blink — wiring diagram</text>
+<rect x="70" y="190" width="310" height="300" rx="22" fill="#1A3327" stroke="#31D17C" stroke-width="4"/>
+<text x="225" y="245" fill="#FFFFFF" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700">ARDUINO UNO</text>
+<text x="115" y="330" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="26">D8</text>
+<circle cx="330" cy="320" r="10" fill="#31D17C"/>
+<text x="115" y="430" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="26">GND</text>
+<circle cx="330" cy="420" r="10" fill="#31D17C"/>
+<path d="M340 320 H520" stroke="#F4C95D" stroke-width="9" fill="none"/>
+<rect x="520" y="292" width="190" height="56" rx="8" fill="#D8C5A0" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M555 292 V348 M580 292 V348 M640 292 V348 M675 292 V348" stroke="#9B2C2C" stroke-width="8"/>
+<text x="615" y="270" fill="#FFFFFF" text-anchor="middle" font-family="Arial,sans-serif" font-size="24">220 Ω resistor</text>
+<path d="M710 320 H840" stroke="#F4C95D" stroke-width="9" fill="none"/>
+<path d="M840 320 L920 270 L920 370 Z" fill="#E34B4B" stroke="#FFFFFF" stroke-width="4"/>
+<path d="M920 270 V370" stroke="#FFFFFF" stroke-width="7"/>
+<text x="880" y="230" fill="#FFFFFF" text-anchor="middle" font-family="Arial,sans-serif" font-size="24">LED</text>
+<text x="850" y="410" fill="#31D17C" font-family="Arial,sans-serif" font-size="22">Anode (+)</text>
+<text x="940" y="410" fill="#31D17C" font-family="Arial,sans-serif" font-size="22">Cathode (−)</text>
+<path d="M920 370 V480 H1030 V420" stroke="#62B6FF" stroke-width="9" fill="none"/>
+<path d="M330 420 H440 V535 H1030 V420" stroke="#62B6FF" stroke-width="9" fill="none"/>
+<text x="1060" y="430" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="24">GND</text>
+<text x="70" y="575" fill="#B9C9BF" font-family="Arial,sans-serif" font-size="20">Disconnect USB power before rewiring. Always use the series resistor.</text>
+</svg>
