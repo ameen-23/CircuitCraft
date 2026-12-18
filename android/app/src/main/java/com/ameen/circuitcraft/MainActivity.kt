@@ -3,6 +3,8 @@ package com.ameen.circuitcraft
 import android.os.Bundle
 import android.content.Context
 import org.json.JSONArray
+import android.webkit.WebView
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -126,11 +128,28 @@ private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 18.dp)) {
         items(items) { project ->
             Surface(color = Panel, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().clickable { onOpen(project) }) {
-                Column(Modifier.padding(15.dp)) {
-                    Text(project.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    Spacer(Modifier.height(5.dp))
-                    Text("${project.category}  •  ${project.level}", color = Green, fontSize = 12.sp)
-                    Text(project.summary, color = Color.LightGray, fontSize = 13.sp)
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val artwork = when(project.category) {
+                        "Arduino" -> "arduino"
+                        "AI Robots" -> "ai-robots"
+                        "Robotics" -> "robotics"
+                        "Personal AI Assistants" -> "personal-ai"
+                        "IoT & Smart Home" -> "iot"
+                        "Science & Renewable Energy" -> "science"
+                        "Computer Vision" -> "computer-vision"
+                        else -> "advanced-engineering"
+                    }
+                    AndroidView(factory = { ctx -> WebView(ctx).apply {
+                        setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                        settings.javaScriptEnabled = false
+                        loadUrl("file:///android_asset/project-images/" + artwork + ".svg")
+                    } }, modifier = Modifier.size(88.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(project.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Text(project.category + " • " + project.level, color = Green, fontSize = 11.sp)
+                        Text(project.summary, color = Color.LightGray, fontSize = 12.sp, maxLines = 3)
+                    }
                 }
             }
         }
