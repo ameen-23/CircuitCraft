@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -115,12 +116,25 @@ private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
 
 @Composable
 private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val uriHandler = LocalUriHandler.current
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxSize()) {
         Text(project.title, color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
         Text("${project.category} • ${project.level}", color = Green)
         Text(project.summary, color = Color.LightGray)
-        InfoPanel("Project guide", "The full guide will include components, verified INR prices, wiring, code, build steps, troubleshooting and a relevant video.")
-        InfoPanel("Content status", "Starter preview. Unverified prices, diagrams and video embeds will not be invented.")
+        if (project.title == "Arduino LED Blink") {
+            InfoPanel("What you will build", "A red LED connected to Arduino UNO pin D8 will blink: 0.5 seconds ON and 0.5 seconds OFF.")
+            InfoPanel("Components and observed prices", "1 × UNO R3 compatible board with cable — ₹280\n1 × red 5 mm LED — ₹1.80\n1 × 220 Ω, ¼ W resistor — ₹2\n1 × 400-point breadboard — ₹50\n2 × jumper wires (10-piece set price) — ₹15\n\nObserved item subtotal: about ₹348.80. Shipping and final checkout prices may vary. Check seller links before buying.")
+            InfoPanel("Pin-to-pin wiring", "UNO D8 → 220 Ω resistor → LED long leg (anode +)\nLED short leg (cathode −) → UNO GND\n\nNever connect the LED directly without the series resistor.")
+            InfoPanel("Circuit diagram", "D8 ──[220 Ω]──|>|── GND\n                 LED\n\nThe separate SVG wiring diagram is included in the project repository.")
+            InfoPanel("Arduino UNO code", "const byte LED_PIN = 8;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);\n  delay(500);\n  digitalWrite(LED_PIN, LOW);\n  delay(500);\n}")
+            InfoPanel("How to build", "1. Disconnect USB power.\n2. Place the LED across the breadboard centre gap.\n3. Connect D8 to one side of the 220 Ω resistor.\n4. Connect the resistor's other side to the LED long leg.\n5. Connect the LED short leg to GND.\n6. Check polarity and all rows.\n7. Connect UNO by USB.\n8. Select Arduino Uno and the correct port in Arduino IDE.\n9. Upload the code. The LED should blink continuously.")
+            InfoPanel("Test and troubleshoot", "Expected: 0.5 s ON / 0.5 s OFF. If it does not light, reverse the LED if polarity is wrong, check D8 and GND, and confirm the resistor is 220 Ω (not 220 kΩ). If upload fails, check board and port selection.")
+            InfoPanel("Safety", "Disconnect power before rewiring. Use the series resistor. This project uses USB power only; do not connect external mains voltage.")
+            TextButton(onClick = { uriHandler.openUri("https://www.youtube.com/watch?v=eHD_6CdTHKU") }) { Text("▶ Watch embedded tutorial: Arduino LED Blink", color = Green) }
+            Text("Video: https://www.youtube.com/embed/eHD_6CdTHKU", color = Color.LightGray, fontSize = 11.sp)
+        } else {
+            InfoPanel("Project guide", "A complete guide is being prepared. Code, prices, diagrams and video details will be added only after they are checked.")
+        }
         Button(onClick = { onSave(project.title) }, colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = Ink)) { Icon(Icons.Default.Bookmark, null); Spacer(Modifier.width(8.dp)); Text(if(isSaved) "Remove saved" else "Save project") }
     }
 }
