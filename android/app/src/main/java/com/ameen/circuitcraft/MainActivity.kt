@@ -22,6 +22,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+// CircuitCraft Android starter UI
 private val Green = Color(0xFF31D17C)
 private val Ink = Color(0xFF101713)
 private val Panel = Color(0xFF1A251F)
