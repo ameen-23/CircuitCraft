@@ -1,0 +1,74 @@
+[
+  {
+    "id": "CC-ARD-001",
+    "title": "Arduino UNO LED Blink",
+    "category": "Arduino",
+    "level": "Beginner",
+    "buildTimeMinutes": 25,
+    "summary": "Build a simple external LED circuit and blink it from Arduino UNO pin D8.",
+    "components": [
+      {
+        "name": "Arduino UNO R3 compatible board with USB cable",
+        "quantity": 1,
+        "priceInr": 280,
+        "priceStatus": "observed",
+        "seller": "AM Electronics",
+        "url": "https://amelectronics.in/shop/?filter_category=arduino%2Cbreadboard%2Cpotentiometers%2Cjumper-dupont-wires%2Cpower-supply%2Cdiodes%2Cmlcc%2Cled"
+      },
+      {
+        "name": "Red 5 mm LED",
+        "quantity": 1,
+        "priceInr": 1.8,
+        "priceStatus": "observed",
+        "seller": "AM Electronics",
+        "url": "https://amelectronics.in/product/5mm-red-on-off-led/"
+      },
+      {
+        "name": "220 ohm 1/4 W resistor",
+        "quantity": 1,
+        "priceInr": 2,
+        "priceStatus": "observed",
+        "seller": "AM Electronics",
+        "url": "https://amelectronics.in/product/220%CF%89-220r-220e-1-4-watt-carbon-film-resistor-dip-1-pc-2/"
+      },
+      {
+        "name": "400-point breadboard",
+        "quantity": 1,
+        "priceInr": 50,
+        "priceStatus": "observed",
+        "seller": "AM Electronics",
+        "url": "https://amelectronics.in/shop/?filter_category=arduino%2Cbreadboard%2Cjumper-dupont-wires%2Cproximity-sensors%2Cbluetooth-modules%2Cusb-cables%2Climit-switch"
+      },
+      {
+        "name": "Male-to-male jumper wire",
+        "quantity": 2,
+        "priceInr": 15,
+        "priceStatus": "pack-price-observed",
+        "seller": "AM Electronics",
+        "url": "https://amelectronics.in/shop/?filter_category=arduino%2Cbreadboard%2Cpotentiometers%2Cjumper-dupont-wires%2Cpower-supply%2Cdiodes%2Cmlcc%2Cled"
+      }
+    ],
+    "currency": "INR",
+    "observedItemPriceSubtotalInr": 348.8,
+    "priceChecked": "2026-12-18",
+    "priceDisclaimer": "Observed item prices only; shipping and checkout totals may vary. Recheck seller pages.",
+    "wiring": {
+      "connections": [
+        "Arduino D8 -> 220 ohm resistor -> LED anode (long leg)",
+        "LED cathode (short leg) -> Arduino GND"
+      ],
+      "diagram": "Arduino UNO D8 --[220 ohm]-->| LED -- Arduino GND"
+    },
+    "arduinoCode": "const byte LED_PIN = 8;\\n\\nvoid setup() {\\n  pinMode(LED_PIN, OUTPUT);\\n}\\n\\nvoid loop() {\\n  digitalWrite(LED_PIN, HIGH);\\n  delay(500);\\n  digitalWrite(LED_PIN, LOW);\\n  delay(500);\\n}",
+    "pythonCode": null,
+    "video": {
+      "title": "Getting Started with Arduino: The LED Blink Tutorial",
+      "youtubeId": "eHD_6CdTHKU",
+      "embedUrl": "https://www.youtube.com/embed/eHD_6CdTHKU",
+      "watchUrl": "https://www.youtube.com/watch?v=eHD_6CdTHKU"
+    },
+    "guidePath": "content/projects/CC-ARD-001.md",
+    "imageStatus": "needs-original-project-thumbnail",
+    "status": "first-complete-guide"
+  }
+]
