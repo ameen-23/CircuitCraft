@@ -61429,5 +61429,945 @@
     },
     "guideStatus": "blueprint-needs-hardware-specific-validation",
     "note": "Generated project blueprint, not a verified build recipe. Exact pin numbers, source code, component prices, circuit image and video must be validated for the chosen hardware."
+  },
+  {
+    "id": "CC-ARD-101",
+    "title": "Arduino UNO Morse Code Beacon",
+    "category": "Arduino",
+    "level": "Beginner",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20Morse%20code%20beacon%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-102",
+    "title": "Arduino UNO Button-Controlled LED Matrix",
+    "category": "Arduino",
+    "level": "Intermediate",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20LED%20matrix%20button%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-103",
+    "title": "Arduino UNO Traffic Light Model",
+    "category": "Arduino",
+    "level": "Beginner",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20traffic%20light%20model%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-104",
+    "title": "Arduino UNO RGB Mood Lamp",
+    "category": "Arduino",
+    "level": "Intermediate",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20RGB%20mood%20lamp%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-105",
+    "title": "Arduino UNO Sound-Reactive LED",
+    "category": "Arduino",
+    "level": "Beginner",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20sound%20reactive%20LED%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-106",
+    "title": "Arduino UNO Temperature Alert",
+    "category": "Arduino",
+    "level": "Intermediate",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20temperature%20alert%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-107",
+    "title": "Arduino UNO Servo Sweep Tester",
+    "category": "Arduino",
+    "level": "Beginner",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20servo%20sweep%20tester%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-108",
+    "title": "Arduino UNO Analog Voltmeter Display",
+    "category": "Arduino",
+    "level": "Intermediate",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20analog%20voltmeter%20display%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-109",
+    "title": "Arduino UNO IR Remote Switch",
+    "category": "Arduino",
+    "level": "Beginner",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20IR%20remote%20switch%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
+  },
+  {
+    "id": "CC-ARD-110",
+    "title": "Arduino UNO Ultrasonic Parking Assistant",
+    "category": "Arduino",
+    "level": "Intermediate",
+    "buildTimeMinutes": 60,
+    "summary": "A practical Arduino learning build. Confirm the exact module model, operating voltage and pinout before wiring.",
+    "components": [
+      {
+        "name": "Arduino UNO compatible board",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Breadboard and jumper wires",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Project-specific sensor or output module",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      },
+      {
+        "name": "Suitable current-limiting resistors and power supply",
+        "quantity": 1,
+        "priceInr": null,
+        "priceStatus": "not-verified",
+        "seller": null,
+        "url": null
+      }
+    ],
+    "currency": "INR",
+    "estimatedCostInr": null,
+    "priceStatus": "not-verified",
+    "wiring": {
+      "connections": [
+        "Connect module VCC only to its specified supply voltage.",
+        "Connect module GND to Arduino GND where a common reference is required.",
+        "Connect signal pins only after checking the module pinout and voltage levels."
+      ],
+      "diagram": "Arduino UNO ⇄ module signal; VCC/GND according to module datasheet."
+    },
+    "arduinoCode": "// Project-specific sketch must be validated against the exact module and wiring before use.\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // Add the module-specific control logic here.\n}",
+    "pythonCode": null,
+    "guide": {
+      "objective": "Learn Arduino input/output, serial monitoring and safe prototyping.",
+      "prerequisites": [
+        "Arduino IDE installed",
+        "Exact module datasheet available",
+        "USB cable and multimeter"
+      ],
+      "steps": [
+        "Identify the exact module and check its rated voltage.",
+        "Wire GND and power with USB disconnected.",
+        "Connect signal wires according to the module datasheet.",
+        "Upload a minimal test sketch and open Serial Monitor.",
+        "Add the project behaviour in small steps and test each change."
+      ],
+      "testing": [
+        "Check supply voltage and continuity before powering.",
+        "Confirm serial output or output-device response.",
+        "Repeat the test after a clean restart."
+      ],
+      "troubleshooting": [
+        "Check board and serial-port selection.",
+        "Check common ground and signal pin mapping.",
+        "Reduce wiring length and verify power stability."
+      ],
+      "safety": [
+        "Disconnect power before rewiring.",
+        "Do not connect mains voltage to Arduino pins.",
+        "Use suitable current limiting and rated driver modules."
+      ]
+    },
+    "media": {
+      "imageAsset": "project-images/arduino.svg",
+      "imageStatus": "category-illustration",
+      "videoSearchUrl": "https://www.youtube.com/results?search_query=Arduino%20ultrasonic%20parking%20assistant%20tutorial",
+      "videoStatus": "search-link-not-verified",
+      "youtubeEmbedUrl": null
+    },
+    "guideStatus": "blueprint-needs-hardware-specific-validation",
+    "note": "Blueprint guide. Component prices, exact pin mapping, final circuit diagram and a specific video are not yet verified."
   }
 ]
