@@ -1,6 +1,8 @@
 package com.ameen.circuitcraft
 
 import android.os.Bundle
+import android.content.Context
+import org.json.JSONArray
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -20,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -27,7 +30,26 @@ import androidx.compose.ui.unit.sp
 private val Green = Color(0xFF31D17C)
 private val Ink = Color(0xFF101713)
 private val Panel = Color(0xFF1A251F)
-private data class Project(val title: String, val category: String, val level: String, val summary: String)
+private data class Project(
+ val title:String,val category:String,val level:String,val summary:String,
+ val id:String="",val guideStatus:String="",val buildTime:Int=0,val components:String="",val wiring:String="",val steps:String="",val testing:String="",val troubleshooting:String="",val safety:String="",val arduinoCode:String?=null,val pythonCode:String?=null,val videoUrl:String?=null,val videoStatus:String=""
+)
+private fun loadCatalogue(context:Context):List<Project>{
+ return try {
+  val raw=context.assets.open("projects-550.json").bufferedReader().use{it.readText()}
+  val array=JSONArray(raw)
+  (0 until array.length()).map{i->
+   val o=array.getJSONObject(i); val parts=o.optJSONArray("components")
+   val componentText=if(parts==null) "" else (0 until parts.length()).joinToString("\n"){n->val p=parts.getJSONObject(n);"• "+p.optString("quantity","1")+" × "+p.optString("name")+(if(p.isNull("priceInr")) " — price not verified" else " — ₹"+p.opt("priceInr"))}
+   val guide=o.optJSONObject("guide")
+   fun listText(key:String):String{val a=guide?.optJSONArray(key);return if(a==null) "" else (0 until a.length()).joinToString("\n"){n->(n+1).toString()+". "+a.optString(n)}}
+   val w=o.optJSONObject("wiring"); val wa=w?.optJSONArray("connections")
+   val wt=if(w==null) "" else (if(wa==null) "" else (0 until wa.length()).joinToString("\n"){"• "+wa.optString(it)})+"\n\n"+w.optString("diagram","")
+   val media=o.optJSONObject("media")
+   Project(o.optString("title"),o.optString("category"),o.optString("level"),o.optString("summary"),o.optString("id"),o.optString("guideStatus"),o.optInt("buildTimeMinutes"),componentText,wt,listText("steps"),listText("testing"),listText("troubleshooting"),listText("safety"),if(o.isNull("arduinoCode")) null else o.optString("arduinoCode"),if(o.isNull("pythonCode")) null else o.optString("pythonCode"),media?.optString("youtubeEmbedUrl")?.takeIf{!it.isNullOrBlank()&&it!="null"},media?.optString("videoStatus")?:"")
+  }
+ } catch(_:Exception){starterProjects}
+}
 private val starterProjects = listOf(
     Project("Arduino LED Blink", "Arduino", "Beginner", "Your first Arduino circuit: blink an LED safely."),
     Project("Ultrasonic Distance Meter", "Arduino", "Beginner", "Measure distance using an HC-SR04 sensor."),
@@ -52,7 +74,9 @@ private fun CircuitCraftApp() {
     var preview by remember { mutableStateOf(emptyList<Project>()) }
     var selected by remember { mutableStateOf<Project?>(null) }
     var saved by remember { mutableStateOf(setOf<String>()) }
-    val projects = starterProjects + preview
+    val context = LocalContext.current
+    val catalogue = remember { loadCatalogue(context) }
+    val projects = catalogue + preview
     MaterialTheme(colorScheme = darkColorScheme(primary = Green, background = Ink, surface = Panel)) {
         Scaffold(containerColor = Ink, bottomBar = {
             NavigationBar(containerColor = Panel) {
@@ -133,7 +157,18 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
             TextButton(onClick = { uriHandler.openUri("https://www.youtube.com/watch?v=eHD_6CdTHKU") }) { Text("▶ Watch embedded tutorial: Arduino LED Blink", color = Green) }
             Text("Video: https://www.youtube.com/embed/eHD_6CdTHKU", color = Color.LightGray, fontSize = 11.sp)
         } else {
-            InfoPanel("Project guide", "A complete guide is being prepared. Code, prices, diagrams and video details will be added only after they are checked.")
+            if(project.id.isNotBlank()) Text("Project ID: " + project.id + " • " + project.buildTime + " min", color=Color.Gray,fontSize=11.sp)
+            if(project.components.isNotBlank()) InfoPanel("Components",project.components)
+            if(project.wiring.isNotBlank()) InfoPanel("Wiring concept",project.wiring)
+            if(project.steps.isNotBlank()) InfoPanel("Build steps",project.steps)
+            if(project.arduinoCode!=null) InfoPanel("Arduino code",project.arduinoCode)
+            if(project.pythonCode!=null) InfoPanel("Python code",project.pythonCode)
+            if(project.testing.isNotBlank()) InfoPanel("Testing",project.testing)
+            if(project.troubleshooting.isNotBlank()) InfoPanel("Troubleshooting",project.troubleshooting)
+            if(project.safety.isNotBlank()) InfoPanel("Safety",project.safety)
+            if(project.videoUrl!=null) TextButton(onClick={uriHandler.openUri(project.videoUrl)}){Text("▶ Watch project video",color=Green)}
+            else if(project.videoStatus.isNotBlank()) InfoPanel("Video tutorial","A specific verified video is not yet attached. A YouTube search result is not a verified build guide.")
+            if(project.guideStatus!="complete-first-guide") InfoPanel("Guide status","This is a project blueprint, not yet a fully validated build recipe. Exact pin numbers, working code, prices, circuit image and video need hardware-specific verification.")
         }
         Button(onClick = { onSave(project.title) }, colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = Ink)) { Icon(Icons.Default.Bookmark, null); Spacer(Modifier.width(8.dp)); Text(if(isSaved) "Remove saved" else "Save project") }
     }
