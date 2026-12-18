@@ -1,0 +1,1 @@
+Manual rebuild trigger for the CircuitCraft Android APK workflow.
