@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="CircuitCraft — practical Arduino, robotics, AI and electronics projects with guides, code and wiring.">
+  <title>CircuitCraft — Build Something Brilliant</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">C</span><span>CircuitCraft<small>Powered by Ameen</small></span></a>
+    <a class="prime-link" href="https://primeapk.primeapkstore.workers.dev/" target="_blank" rel="noopener">Explore more apps ↗</a>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LEARN · BUILD · EXPERIMENT</p>
+      <h1>Turn your ideas<br><span>into real projects.</span></h1>
+      <p class="hero-copy">Explore electronics, Arduino, robotics, AI and science projects with practical build guides.</p>
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search projects or components…"><kbd>/</kbd></label>
+      <div class="hero-meta"><span>550 project ideas planned</span><span>·</span><span>Beginner to advanced</span></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Project categories</h2></div><span class="muted">Choose a field to get started</span></div>
+      <div id="categories" class="category-grid"></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">THE WORKSHOP</p><h2>Project library</h2></div><span id="resultCount" class="muted"></span></div>
+      <div id="filters" class="filters"></div>
+      <div id="projects" class="project-grid"></div>
+    </section>
+  </main>
+  <footer><strong>CircuitCraft</strong><span>Powered by Ameen</span><a href="https://primeapk.primeapkstore.workers.dev/" target="_blank" rel="noopener">PrimeAPK Store</a><small>Project prices and video links are shown only when verified. Always check component ratings and safety before building.</small></footer>
+  <dialog id="projectDialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <script src="./projects.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
