@@ -127,7 +127,7 @@ private fun CircuitCraftApp() {
 
 @Composable
 private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
-    var page by remember(items.size) { mutableIntStateOf(0) }
+    var page by remember(items.size) { mutableStateOf(0) }
     val pageSize = 5
     val pageCount = ((items.size + pageSize - 1) / pageSize).coerceAtLeast(1)
     val visible = items.drop(page * pageSize).take(pageSize)
@@ -215,6 +215,7 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
             if(project.components.isNotBlank()) InfoPanel("About each item",componentExplanations(project.components))
             if(project.wiring.isNotBlank()) InfoPanel("Pin connections — step by step",numberedPinSteps(project.wiring))
             if(project.wiring.isNotBlank()) InfoPanel("Circuit wiring overview",project.wiring)
+            if(project.title != "Arduino LED Blink") InfoPanel("Circuit diagram status", "A verified project-specific schematic is not available for this blueprint yet. Do not wire hardware from a generic block diagram; exact modules and pin numbers must be validated first.")
             if(project.steps.isNotBlank()) InfoPanel("Build steps",project.steps)
             if(project.arduinoCode!=null) InfoPanel("Arduino code",project.arduinoCode)
             if(project.pythonCode!=null) InfoPanel("Python code",project.pythonCode)
