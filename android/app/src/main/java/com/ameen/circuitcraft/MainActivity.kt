@@ -156,28 +156,53 @@ private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
     }
 }
 
-private fun componentExplanations(raw: String): String {
-    return raw.lines().filter { it.startsWith("•") }.joinToString("\n\n") { line ->
+private fun componentKnowledge(raw: String): List<Pair<String, String>> {
+    return raw.lines().filter { it.trim().startsWith("•") }.map { line ->
         val name = line.substringAfter("×").substringBefore("—").trim()
         val n = name.lowercase()
-        val explanation = when {
-            "arduino uno" in n -> "Main controller board: runs the sketch and provides input/output pins."
-            "led" in n -> "Light output with polarity. Long leg is usually anode (+); short leg is cathode (−). Use a current-limiting resistor."
-            "resistor" in n -> "Limits current or divides voltage. Check its resistance and power rating."
-            "breadboard" in n -> "Solderless prototyping board. Internal strips connect groups of holes."
-            "jumper" in n || "wire" in n -> "Connecting wire used to link board pins and components."
-            "ultrasonic" in n -> "Distance sensor that measures the echo time of an ultrasonic pulse."
-            "servo" in n -> "Position-controlled motor. Check its voltage/current needs and common ground."
-            "motor" in n -> "Actuator; use a correctly rated driver and never power it directly from a GPIO pin."
-            "sensor" in n -> "Detects a physical condition and sends a signal to the controller."
-            "esp32" in n -> "Wi-Fi/Bluetooth microcontroller family. Pin capabilities vary by board."
-            "camera" in n -> "Captures image frames for processing; check the host board's camera interface."
-            "raspberry pi" in n -> "Small single-board computer that can run Linux and Python."
-            "relay" in n -> "Electrically controlled switch. Use a rated driver/isolated module."
-            "solar panel" in n -> "Converts light into electrical energy; match it to a suitable charge controller."
-            else -> "Check this exact component model's datasheet for its function, pinout, voltage and current limits."
+        val details = when {
+            "ultrasonic" in n || "hc-sr04" in n ->
+                "What it does: sends an ultrasonic pulse and measures the echo time to estimate distance.\nWhy we use it: obstacle detection, parking sensors and distance measurement.\nPins: VCC = supply (many HC-SR04 boards use 5 V); GND = ground; TRIG = trigger input from a digital output; ECHO = pulse output to a digital input. Check 3.3 V board compatibility because ECHO may be 5 V."
+            "dht11" in n || "dht22" in n ->
+                "What it does: measures air temperature and relative humidity.\nWhy we use it: weather stations and room monitoring.\nPins: VCC = rated supply; DATA = one digital data pin; NC = leave unconnected if present; GND = ground. Some bare sensors need a pull-up resistor; module boards may already include one."
+            "servo" in n ->
+                "What it does: moves its shaft to a commanded angle.\nWhy we use it: robot steering, arms, gates and pointer mechanisms.\nPins/wires: signal (often yellow/orange/white) goes to a PWM-capable control pin; red = rated positive supply; brown/black = GND. Use a separate suitable supply for larger servos and join grounds."
+            "ldr" in n || "photoresistor" in n ->
+                "What it does: resistance changes with light level.\nWhy we use it: automatic night lamps and light meters.\nPins: a bare LDR has two non-polarized leads and is normally paired with a fixed resistor as a voltage divider; the divider midpoint goes to an analog input such as A0. No +/− polarity on the bare LDR."
+            "push button" in n || "button" in n || "switch" in n ->
+                "What it does: provides a user-operated open/closed contact.\nWhy we use it: start/stop, mode selection and manual input.\nPins: usually two electrical sides; connect one side to GND and the other to a digital input configured with INPUT_PULLUP, or use an external pull-up/down resistor. Check the button's leg pairs."
+            "rgb led" in n ->
+                "What it does: combines red, green and blue LED dies to make colours.\nWhy we use it: status indicators and colour effects.\nPins: common cathode connects to GND; common anode connects to supply; R, G and B each need their own current-limiting resistor and a PWM-capable control pin. Confirm common-anode/cathode type."
+            "led" in n ->
+                "What it does: emits light when forward biased.\nWhy we use it: status, alerts and visual output.\nPins: long leg is usually anode (+) and short leg cathode (−); connect through a series current-limiting resistor. Check polarity and LED rating."
+            "resistor" in n ->
+                "What it does: limits current or forms a voltage divider/pull-up.\nWhy we use it: protects LEDs and stabilizes input signals.\nPins: two leads, no polarity; connect in series for LED current limiting or in the correct divider/pull-up position. Read the resistance and power rating."
+            "potentiometer" in n ->
+                "What it does: adjustable three-terminal resistor/voltage divider.\nWhy we use it: manual brightness, threshold or speed settings.\nPins: two outer legs go to the reference supply and GND; centre wiper goes to an analog input. Swap outer legs to reverse adjustment direction."
+            "buzzer" in n ->
+                "What it does: creates an audible tone or beep.\nWhy we use it: alarms and user feedback.\nPins: module +/VCC and GND; signal/S may connect to a digital output. A bare magnetic buzzer may need a transistor driver; check active/passive type and voltage."
+            "dc motor" in n || "motor" in n ->
+                "What it does: converts electrical energy into rotation.\nWhy we use it: wheels, fans and moving mechanisms.\nPins: motor terminals connect to a correctly rated motor-driver output, not directly to a microcontroller pin. Driver inputs connect to control pins; motor supply and logic supply follow the driver datasheet."
+            "ir sensor" in n || "infrared" in n ->
+                "What it does: detects reflected infrared light or an IR beam, depending on module.\nWhy we use it: line following, proximity and object detection.\nPins: VCC = rated supply; GND = ground; OUT/DO = digital signal; AO (if fitted) = analog signal. Potentiometer may adjust sensitivity."
+            "relay" in n ->
+                "What it does: an electrically controlled switch.\nWhy we use it: switching a separate load with isolation when using a correctly rated module.\nPins: module VCC/GND and IN control; contact terminals COM, NO and NC. Never connect mains wiring on a breadboard; use rated enclosed equipment and qualified supervision."
+            "esp32" in n ->
+                "What it does: microcontroller with Wi-Fi/Bluetooth on many variants.\nWhy we use it: wireless sensors and IoT projects.\nPins: 3V3 = 3.3 V rail; GND = ground; GPIO pins = digital/ADC/PWM functions vary by board. Most ESP32 GPIOs are not 5 V tolerant; check the exact board pinout."
+            "arduino uno" in n || "uno r3" in n ->
+                "What it does: runs the program and reads sensors/controls outputs.\nWhy we use it: beginner-friendly controller for electronics projects.\nPins: 5V/3.3V = regulated rails; GND = common ground; D0–D13 = digital I/O; A0–A5 = analog inputs; VIN/barrel jack = board input power within its rating. Avoid shorting power pins."
+            "raspberry pi" in n ->
+                "What it does: small Linux computer that can run Python and network services.\nWhy we use it: camera vision, AI and higher-level processing.\nPins: 5V and 3V3 power rails; GND; GPIO pins use 3.3 V logic and are not 5 V tolerant. Exact physical pin numbers depend on model."
+            "camera" in n ->
+                "What it does: captures still images or video frames.\nWhy we use it: computer vision, object detection and monitoring.\nPins/connector: use the board-specific CSI ribbon or USB interface; do not assume generic GPIO wiring. Check connector orientation, voltage and supported camera model."
+            "breadboard" in n ->
+                "What it does: holds components and makes temporary connections without soldering.\nWhy we use it: quickly test and change circuits.\nConnections: centre terminal strips connect groups of five holes; side power rails run lengthwise and may be split. It has no electronic signal pins; verify rail continuity."
+            "jumper" in n || "wire" in n ->
+                "What it does: connects circuit nodes.\nWhy we use it: carries power, ground and signals between modules.\nPins: male/female ends must match the header; wire colour is only a convention, not proof of signal. Check continuity and avoid loose shorts."
+            else ->
+                "What it does: component function depends on the exact model.\nWhy we use it: selected for the role named in this project; confirm that the module actually supports that function.\nPins: identify VCC, GND, signal/input/output from the exact manufacturer's pinout or datasheet before connecting. Do not guess pin numbers or voltage."
         }
-        name + ": " + explanation
+        name to details
     }
 }
 
@@ -212,7 +237,10 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
         } else {
             if(project.id.isNotBlank()) Text("Project ID: " + project.id + " • " + project.buildTime + " min", color=Color.Gray,fontSize=11.sp)
             if(project.components.isNotBlank()) InfoPanel("Components and quantities",project.components)
-            if(project.components.isNotBlank()) InfoPanel("About each item",componentExplanations(project.components))
+            if(project.components.isNotBlank()) {
+                Text("ABOUT EACH COMPONENT", color = Green, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                componentKnowledge(project.components).forEach { item -> InfoPanel("About: " + item.first, item.second) }
+            }
             if(project.wiring.isNotBlank()) InfoPanel("Pin connections — step by step",numberedPinSteps(project.wiring))
             if(project.wiring.isNotBlank()) InfoPanel("Circuit wiring overview",project.wiring)
             if(project.title != "Arduino LED Blink") InfoPanel("Circuit diagram status", "A verified project-specific schematic is not available for this blueprint yet. Do not wire hardware from a generic block diagram; exact modules and pin numbers must be validated first.")
