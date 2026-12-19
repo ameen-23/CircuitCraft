@@ -3,13 +3,13 @@ package com.ameen.circuitcraft
 import android.os.Bundle
 import android.content.Context
 import org.json.JSONArray
-import android.webkit.WebView
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,18 +27,20 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.net.Uri
 
 // CircuitCraft Android starter UI
-private val Green = Color(0xFF31D17C)
-private val Ink = Color(0xFF101713)
-private val Panel = Color(0xFF1A251F)
+private val Green = Color(0xFF16834A)
+private val Ink = Color(0xFFF7F8FA)
+private val Panel = Color(0xFFFFFFFF)
+private val Muted = Color(0xFF52606D)
 private data class Project(
  val title:String,val category:String,val level:String,val summary:String,
  val id:String="",val guideStatus:String="",val buildTime:Int=0,val components:String="",val wiring:String="",val steps:String="",val testing:String="",val troubleshooting:String="",val safety:String="",val arduinoCode:String?=null,val pythonCode:String?=null,val videoUrl:String?=null,val videoStatus:String=""
 )
 private fun loadCatalogue(context:Context):List<Project>{
  return try {
-  val raw=context.assets.open("projects-550.json").bufferedReader().use{it.readText()}
+  val raw=context.assets.open("projects-200.json").bufferedReader().use{it.readText()}
   val array=JSONArray(raw)
   (0 until array.length()).map{i->
    val o=array.getJSONObject(i); val parts=o.optJSONArray("components")
@@ -79,7 +81,7 @@ private fun CircuitCraftApp() {
     val context = LocalContext.current
     val catalogue = remember { loadCatalogue(context) }
     val projects = catalogue + preview
-    MaterialTheme(colorScheme = darkColorScheme(primary = Green, background = Ink, surface = Panel)) {
+    MaterialTheme(colorScheme = lightColorScheme(primary = Green, background = Ink, surface = Panel, onBackground = Color(0xFF17202A), onSurface = Color(0xFF17202A))) {
         Scaffold(containerColor = Ink, bottomBar = {
             NavigationBar(containerColor = Panel) {
                 listOf("Home", "Explore", "Saved", "Admin").forEach { name ->
@@ -92,11 +94,11 @@ private fun CircuitCraftApp() {
                 Spacer(Modifier.height(14.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("CircuitCraft", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                        Text("CircuitCraft", color = Color(0xFF17202A), fontSize = 26.sp, fontWeight = FontWeight.Bold)
                         Text("Powered by Ameen", color = Green, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        Text("primeapk.primeapkstore.workers.dev", color = Color.LightGray, fontSize = 10.sp)
+                        Text("primeapk.primeapkstore.workers.dev", color = Muted, fontSize = 10.sp)
                     }
-                    Surface(color = Green.copy(alpha=.14f), shape = RoundedCornerShape(14.dp)) { Text("550+ IDEAS", color = Green, modifier = Modifier.padding(10.dp), fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+                    Surface(color = Green.copy(alpha=.14f), shape = RoundedCornerShape(14.dp)) { Text("200 PROJECTS", color = Green, modifier = Modifier.padding(10.dp), fontWeight = FontWeight.Bold, fontSize = 11.sp) }
                 }
                 Spacer(Modifier.height(18.dp))
                 if (selected != null) {
@@ -111,8 +113,8 @@ private fun CircuitCraftApp() {
                     }
                     "Saved" -> ProjectList(projects.filter { saved.contains(it.title) }) { selected = it }
                     else -> {
-                        Text("Build something amazing.", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                        Text("Explore practical electronics, robotics and AI projects.", color = Color.LightGray)
+                        Text("Build something amazing.", color = Color(0xFF17202A), fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                        Text("Explore practical electronics, robotics and AI projects.", color = Muted)
                         Spacer(Modifier.height(16.dp))
                         Text("START EXPLORING", color = Green, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         ProjectList(projects) { selected = it }
@@ -125,35 +127,32 @@ private fun CircuitCraftApp() {
 
 @Composable
 private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 18.dp)) {
-        items(items) { project ->
-            Surface(color = Panel, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().clickable { onOpen(project) }) {
-                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val artwork = when(project.category) {
-                        "Arduino" -> "arduino"
-                        "AI Robots" -> "ai-robots"
-                        "Robotics" -> "robotics"
-                        "Personal AI Assistants" -> "personal-ai"
-                        "IoT & Smart Home" -> "iot"
-                        "Science & Renewable Energy" -> "science"
-                        "Computer Vision" -> "computer-vision"
-                        else -> "advanced-engineering"
-                    }
-                    AndroidView(factory = { ctx -> WebView(ctx).apply {
-                        setBackgroundColor(android.graphics.Color.TRANSPARENT)
-                        settings.javaScriptEnabled = false
-                        loadUrl("file:///android_asset/project-images/" + artwork + ".svg")
-                    } }, modifier = Modifier.size(88.dp))
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(project.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                        Text(project.category + " • " + project.level, color = Green, fontSize = 11.sp)
-                        Text(project.summary, color = Color.LightGray, fontSize = 12.sp, maxLines = 3)
-                    }
+    var page by remember(items.size) { mutableIntStateOf(0) }
+    val pageSize = 5
+    val pageCount = ((items.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+    val visible = items.drop(page * pageSize).take(pageSize)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        visible.forEach { project ->
+            Surface(color = Panel, shape = RoundedCornerShape(14.dp), shadowElevation = 1.dp,
+                modifier = Modifier.fillMaxWidth().clickable { onOpen(project) }) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(project.title, color = Color(0xFF17202A), fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+                    Text(project.category + " • " + project.level, color = Green, fontSize = 11.sp)
+                    Text(project.summary, color = Muted, fontSize = 12.sp, maxLines = 2)
                 }
             }
         }
-        if (items.isEmpty()) item { Text("No projects here yet.", color = Color.LightGray, modifier = Modifier.padding(18.dp)) }
+        if (items.isEmpty()) Text("No projects here yet.", color = Muted, modifier = Modifier.padding(18.dp))
+        if (items.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text("Page " + (page + 1) + " of " + pageCount + " • " + items.size + " projects", color = Muted, fontSize = 12.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedButton(onClick = { page = (page - 1).coerceAtLeast(0) }, enabled = page > 0) { Text("Previous") }
+                    Button(onClick = { page = (page + 1).coerceAtMost(pageCount - 1) }, enabled = page < pageCount - 1,
+                        colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = Color.White)) { Text("Next") }
+                }
+            }
+        }
     }
 }
 
@@ -191,10 +190,10 @@ private fun numberedPinSteps(raw: String): String {
 @Composable
 private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -> Unit) {
     val uriHandler = LocalUriHandler.current
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxSize()) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Text(project.title, color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
         Text("${project.category} • ${project.level}", color = Green)
-        Text(project.summary, color = Color.LightGray)
+        Text(project.summary, color = Muted)
         if (project.title == "Arduino LED Blink") {
             InfoPanel("What you will build", "A red LED connected to Arduino UNO pin D8 will blink: 0.5 seconds ON and 0.5 seconds OFF.")
             InfoPanel("Components and observed prices", "1 × UNO R3 compatible board with cable — ₹280\n1 × red 5 mm LED — ₹1.80\n1 × 220 Ω, ¼ W resistor — ₹2\n1 × 400-point breadboard — ₹50\n2 × jumper wires (10-piece set price) — ₹15\n\nObserved item subtotal: about ₹348.80. Shipping and final checkout prices may vary. Check seller links before buying.")
@@ -220,8 +219,10 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
             if(project.testing.isNotBlank()) InfoPanel("Testing",project.testing)
             if(project.troubleshooting.isNotBlank()) InfoPanel("Troubleshooting",project.troubleshooting)
             if(project.safety.isNotBlank()) InfoPanel("Safety",project.safety)
-            if(project.videoUrl!=null) TextButton(onClick={uriHandler.openUri(project.videoUrl)}){Text("▶ Watch project video",color=Green)}
-            else if(project.videoStatus.isNotBlank()) InfoPanel("Video tutorial","A specific verified video is not yet attached. A YouTube search result is not a verified build guide.")
+            val videoLink = project.videoUrl ?: "https://www.youtube.com/results?search_query=" + Uri.encode(project.title + " project tutorial")
+            TextButton(onClick={uriHandler.openUri(videoLink)}) { Text("▶ Find video tutorial on YouTube", color=Green) }
+            TextButton(onClick={uriHandler.openUri("https://www.google.com/search?tbm=shop&q=" + Uri.encode(project.title + " components India"))}) { Text("₹ Check online component prices", color=Green) }
+            InfoPanel("Price checking", "Online retailer search opens current shopping results. Gemini price analysis is not connected yet; it needs a deployed secure API endpoint with the Gemini key stored as a server secret.")
             if(project.guideStatus!="complete-first-guide") InfoPanel("Guide status","This is a project blueprint, not yet a fully validated build recipe. Exact pin numbers, working code, prices, circuit image and video need hardware-specific verification.")
         }
         Button(onClick = { onSave(project.title) }, colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = Ink)) { Icon(Icons.Default.Bookmark, null); Spacer(Modifier.width(8.dp)); Text(if(isSaved) "Remove saved" else "Save project") }
@@ -230,15 +231,15 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
 
 @Composable
 private fun InfoPanel(title: String, body: String) {
-    Surface(color = Panel, shape = RoundedCornerShape(14.dp)) { Column(Modifier.padding(14.dp)) { Text(title, color = Green, fontWeight = FontWeight.Bold); Text(body, color = Color.LightGray, fontSize = 13.sp) } }
+    Surface(color = Panel, shape = RoundedCornerShape(14.dp)) { Column(Modifier.padding(14.dp)) { Text(title, color = Green, fontWeight = FontWeight.Bold); Text(body, color = Muted, fontSize = 13.sp) } }
 }
 
 @Composable
 private fun AdminScreen(raw: String, onRaw: (String) -> Unit, message: String, onMessage: (String) -> Unit, preview: List<Project>, onPreview: (List<Project>) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Admin panel", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text("Admin panel", color = Color(0xFF17202A), fontSize = 22.sp, fontWeight = FontWeight.Bold)
         Text("Bulk project manager", color = Green, fontWeight = FontWeight.SemiBold)
-        Text("Paste a JSON array or CSV rows. Preview validates the basic project fields before import.", color = Color.LightGray, fontSize = 13.sp)
+        Text("Paste a JSON array or CSV rows. Preview validates the basic project fields before import.", color = Muted, fontSize = 13.sp)
         OutlinedTextField(raw, onRaw, modifier = Modifier.fillMaxWidth().height(180.dp), label = { Text("Paste JSON or CSV") }, placeholder = { Text("""[{"title":"Line Follower Robot","category":"Robotics","level":"Beginner","summary":"Build a line follower."}]""") }, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = {
@@ -262,7 +263,7 @@ private fun AdminScreen(raw: String, onRaw: (String) -> Unit, message: String, o
         Surface(color = Panel, shape = RoundedCornerShape(12.dp)) { Text(message, color = Color.LightGray, modifier = Modifier.padding(12.dp), fontSize = 12.sp) }
         Text("Preview: ${preview.size} project(s)", color = Green, fontWeight = FontWeight.Bold)
         LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            items(preview) { p -> Text("• ${p.title} — ${p.category}", color = Color.White, fontSize = 13.sp) }
+            items(preview) { p -> Text("• ${p.title} — ${p.category}", color = Color(0xFF17202A), fontSize = 13.sp) }
         }
         Text("Security: publishing and deletion will be enabled only after server-side admin authentication is configured.", color = Color(0xFFFFC36B), fontSize = 12.sp)
     }
