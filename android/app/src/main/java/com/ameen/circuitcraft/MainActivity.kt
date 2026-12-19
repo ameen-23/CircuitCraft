@@ -191,7 +191,7 @@ private fun numberedPinSteps(raw: String): String {
 private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -> Unit) {
     val uriHandler = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Text(project.title, color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+        Text(project.title, color = Color(0xFF17202A), fontSize = 23.sp, fontWeight = FontWeight.Bold)
         Text("${project.category} • ${project.level}", color = Green)
         Text(project.summary, color = Muted)
         if (project.title == "Arduino LED Blink") {
@@ -205,8 +205,10 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
             InfoPanel("How to build", "1. Disconnect USB power.\n2. Place the LED across the breadboard centre gap.\n3. Connect D8 to one side of the 220 Ω resistor.\n4. Connect the resistor's other side to the LED long leg.\n5. Connect the LED short leg to GND.\n6. Check polarity and all rows.\n7. Connect UNO by USB.\n8. Select Arduino Uno and the correct port in Arduino IDE.\n9. Upload the code. The LED should blink continuously.")
             InfoPanel("Test and troubleshoot", "Expected: 0.5 s ON / 0.5 s OFF. If it does not light, reverse the LED if polarity is wrong, check D8 and GND, and confirm the resistor is 220 Ω (not 220 kΩ). If upload fails, check board and port selection.")
             InfoPanel("Safety", "Disconnect power before rewiring. Use the series resistor. This project uses USB power only; do not connect external mains voltage.")
-            TextButton(onClick = { uriHandler.openUri("https://www.youtube.com/watch?v=eHD_6CdTHKU") }) { Text("▶ Watch embedded tutorial: Arduino LED Blink", color = Green) }
-            Text("Video: https://www.youtube.com/embed/eHD_6CdTHKU", color = Color.LightGray, fontSize = 11.sp)
+            TextButton(onClick = { uriHandler.openUri("https://www.youtube.com/watch?v=eHD_6CdTHKU") }) { Text("▶ Watch verified LED Blink tutorial", color = Green) }
+            TextButton(onClick = { uriHandler.openUri("https://www.google.com/search?tbm=shop&q=Arduino+UNO+LED+resistor+breadboard+India") }) { Text("₹ Check online component prices", color = Green) }
+            Text("Video: verified tutorial link", color = Muted, fontSize = 11.sp)
+            InfoPanel("Price checking", "Online retailer search opens current shopping results. Gemini price analysis needs a secure server endpoint; the Gemini key must not be placed inside this APK.")
         } else {
             if(project.id.isNotBlank()) Text("Project ID: " + project.id + " • " + project.buildTime + " min", color=Color.Gray,fontSize=11.sp)
             if(project.components.isNotBlank()) InfoPanel("Components and quantities",project.components)
@@ -260,7 +262,7 @@ private fun AdminScreen(raw: String, onRaw: (String) -> Unit, message: String, o
                 if (rows.isNotEmpty()) { onPreview(rows); onMessage("JSON preview ready: ${rows.size} project(s). Not published.") } else onMessage("JSON not recognised. Provide title and category for each project.")
             }) { Text("Preview JSON") }
         }
-        Surface(color = Panel, shape = RoundedCornerShape(12.dp)) { Text(message, color = Color.LightGray, modifier = Modifier.padding(12.dp), fontSize = 12.sp) }
+        Surface(color = Panel, shape = RoundedCornerShape(12.dp)) { Text(message, color = Muted, modifier = Modifier.padding(12.dp), fontSize = 12.sp) }
         Text("Preview: ${preview.size} project(s)", color = Green, fontWeight = FontWeight.Bold)
         LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             items(preview) { p -> Text("• ${p.title} — ${p.category}", color = Color(0xFF17202A), fontSize = 13.sp) }
