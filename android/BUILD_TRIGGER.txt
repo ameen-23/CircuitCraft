@@ -1,1 +1,1 @@
-Rebuild requested 2026-12-19: white theme, no thumbnails, 200 project pages, YouTube tutorial search, online shopping price search.
+Rebuild requested 2026-12-19: CircuitCraft header logo and separate per-component explanations covering purpose, why used, pins and safe connection notes across all 200 projects.
