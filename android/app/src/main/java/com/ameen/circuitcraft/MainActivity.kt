@@ -21,6 +21,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.platform.LocalUriHandler
@@ -93,6 +95,8 @@ private fun CircuitCraftApp() {
             Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 18.dp)) {
                 Spacer(Modifier.height(14.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(painter = painterResource(id = R.drawable.ic_circuitcraft_logo), contentDescription = "CircuitCraft logo", modifier = Modifier.size(52.dp))
+                    Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text("CircuitCraft", color = Color(0xFF17202A), fontSize = 26.sp, fontWeight = FontWeight.Bold)
                         Text("Powered by Ameen", color = Green, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
