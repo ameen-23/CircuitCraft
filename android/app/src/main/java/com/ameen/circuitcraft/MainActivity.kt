@@ -226,7 +226,8 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
         if (project.title == "Arduino LED Blink") {
             InfoPanel("What you will build", "A red LED connected to Arduino UNO pin D8 will blink: 0.5 seconds ON and 0.5 seconds OFF.")
             InfoPanel("Components and observed prices", "1 × UNO R3 compatible board with cable — ₹280\n1 × red 5 mm LED — ₹1.80\n1 × 220 Ω, ¼ W resistor — ₹2\n1 × 400-point breadboard — ₹50\n2 × jumper wires (10-piece set price) — ₹15\n\nObserved item subtotal: about ₹348.80. Shipping and final checkout prices may vary. Check seller links before buying.")
-            InfoPanel("About each item", "Arduino UNO: controller board that runs the sketch.\n\nLED: light output; long leg is usually anode (+), short leg cathode (−).\n\n220 Ω resistor: limits current to protect the LED.\n\nBreadboard: holds components without soldering.\n\nJumper wires: make electrical connections.")
+            Text("ABOUT EACH COMPONENT", color = Green, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            componentKnowledge(project.components).forEach { item -> InfoPanel("About: " + item.first, item.second) }
             InfoPanel("Pin connections — step by step", "1. UNO digital pin D8 → one end of the 220 Ω resistor.\n2. Other end of resistor → LED long leg (anode +).\n3. LED short leg (cathode −) → UNO GND.\n4. Check polarity and resistor placement before connecting USB.")
             InfoPanel("Pin-to-pin wiring", "D8 → 220 Ω resistor → LED anode (+)\nLED cathode (−) → GND\n\nNever connect the LED directly without the series resistor.")
             InfoPanel("Circuit diagram", "D8 ──[220 Ω]──|>|── GND\n                 LED\n\nThe separate SVG wiring diagram is included in the project repository.")
