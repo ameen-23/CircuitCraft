@@ -119,7 +119,9 @@ private fun CircuitCraftApp() {
                     else -> {
                         Text("Build something amazing.", color = Color(0xFF17202A), fontSize = 21.sp, fontWeight = FontWeight.Bold)
                         Text("Explore practical electronics, robotics and AI projects.", color = Muted)
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(10.dp))
+                        Image(painter = painterResource(id = R.drawable.project_illustration), contentDescription = "CircuitCraft electronics project illustration", modifier = Modifier.fillMaxWidth().height(112.dp))
+                        Spacer(Modifier.height(10.dp))
                         Text("START EXPLORING", color = Green, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         ProjectList(projects) { selected = it }
                     }
@@ -139,10 +141,13 @@ private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
         visible.forEach { project ->
             Surface(color = Panel, shape = RoundedCornerShape(14.dp), shadowElevation = 1.dp,
                 modifier = Modifier.fillMaxWidth().clickable { onOpen(project) }) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Image(painter = painterResource(id = R.drawable.project_illustration), contentDescription = "Project illustration", modifier = Modifier.width(92.dp).height(68.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(project.title, color = Color(0xFF17202A), fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
                     Text(project.category + " • " + project.level, color = Green, fontSize = 11.sp)
                     Text(project.summary, color = Muted, fontSize = 12.sp, maxLines = 2)
+                    }
                 }
             }
         }
@@ -230,6 +235,8 @@ private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -
             componentKnowledge(project.components).forEach { item -> InfoPanel("About: " + item.first, item.second) }
             InfoPanel("Pin connections — step by step", "1. UNO digital pin D8 → one end of the 220 Ω resistor.\n2. Other end of resistor → LED long leg (anode +).\n3. LED short leg (cathode −) → UNO GND.\n4. Check polarity and resistor placement before connecting USB.")
             InfoPanel("Pin-to-pin wiring", "D8 → 220 Ω resistor → LED anode (+)\nLED cathode (−) → GND\n\nNever connect the LED directly without the series resistor.")
+            Text("CIRCUIT DIAGRAM", color = Green, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Image(painter = painterResource(id = R.drawable.led_circuit_diagram), contentDescription = "LED Blink circuit diagram", modifier = Modifier.fillMaxWidth().height(150.dp))
             InfoPanel("Circuit diagram", "D8 ──[220 Ω]──|>|── GND\n                 LED\n\nThe separate SVG wiring diagram is included in the project repository.")
             InfoPanel("Arduino UNO code", "const byte LED_PIN = 8;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);\n  delay(500);\n  digitalWrite(LED_PIN, LOW);\n  delay(500);\n}")
             InfoPanel("How to build", "1. Disconnect USB power.\n2. Place the LED across the breadboard centre gap.\n3. Connect D8 to one side of the 220 Ω resistor.\n4. Connect the resistor's other side to the LED long leg.\n5. Connect the LED short leg to GND.\n6. Check polarity and all rows.\n7. Connect UNO by USB.\n8. Select Arduino Uno and the correct port in Arduino IDE.\n9. Upload the code. The LED should blink continuously.")
