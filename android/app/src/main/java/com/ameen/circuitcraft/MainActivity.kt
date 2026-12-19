@@ -23,6 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.platform.LocalUriHandler
@@ -52,7 +55,7 @@ private fun loadCatalogue(context:Context):List<Project>{
    val w=o.optJSONObject("wiring"); val wa=w?.optJSONArray("connections")
    val wt=if(w==null) "" else (if(wa==null) "" else (0 until wa.length()).joinToString("\n"){"• "+wa.optString(it)})+"\n\n"+w.optString("diagram","")
    val media=o.optJSONObject("media")
-   Project(o.optString("title"),o.optString("category"),o.optString("level"),o.optString("summary"),o.optString("id"),o.optString("guideStatus"),o.optInt("buildTimeMinutes"),componentText,wt,listText("steps"),listText("testing"),listText("troubleshooting"),listText("safety"),if(o.isNull("arduinoCode")) null else o.optString("arduinoCode"),if(o.isNull("pythonCode")) null else o.optString("pythonCode"),media?.optString("youtubeEmbedUrl")?.takeIf{!it.isNullOrBlank()&&it!="null"},media?.optString("videoStatus")?:"")
+   Project(o.optString("title"),o.optString("category"),o.optString("level"),o.optString("summary"),o.optString("id"),o.optString("guideStatus"),o.optInt("buildTimeMinutes"),componentText,wt,listText("steps"),listText("testing"),listText("troubleshooting"),listText("safety"),o.optString("arduinoCode").takeIf{it.isNotBlank() && !it.startsWith("Project-specific") && !it.startsWith("Add project")},o.optString("pythonCode").takeIf{it.isNotBlank() && !it.startsWith("Project-specific") && !it.startsWith("Add project")},media?.optString("youtubeEmbedUrl")?.takeIf{media.optString("videoStatus")=="verified-video" && !it.isNullOrBlank() && it!="null"},media?.optString("videoStatus")?:"")
   }
  } catch(_:Exception){starterProjects}
 }
@@ -102,7 +105,7 @@ private fun CircuitCraftApp() {
                         Text("Powered by Ameen", color = Green, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         Text("primeapk.primeapkstore.workers.dev", color = Muted, fontSize = 10.sp)
                     }
-                    Surface(color = Green.copy(alpha=.14f), shape = RoundedCornerShape(14.dp)) { Text("200 PROJECTS", color = Green, modifier = Modifier.padding(10.dp), fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+                    Surface(color = Green.copy(alpha=.14f), shape = RoundedCornerShape(14.dp)) { Text("PROJECT LAB", color = Green, modifier = Modifier.padding(10.dp), fontWeight = FontWeight.Bold, fontSize = 11.sp) }
                 }
                 Spacer(Modifier.height(18.dp))
                 if (selected != null) {
@@ -120,7 +123,16 @@ private fun CircuitCraftApp() {
                         Text("Build something amazing.", color = Color(0xFF17202A), fontSize = 21.sp, fontWeight = FontWeight.Bold)
                         Text("Explore practical electronics, robotics and AI projects.", color = Muted)
                         Spacer(Modifier.height(10.dp))
-                        Image(painter = painterResource(id = R.drawable.project_illustration), contentDescription = "CircuitCraft electronics project illustration", modifier = Modifier.fillMaxWidth().height(112.dp))
+                        Surface(color = Color(0xFF10243A), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+                            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text("AI PROJECT LAB", color = Color(0xFF74F0C0), fontWeight = FontWeight.Black, fontSize = 18.sp)
+                                    Text("Design • Build • Code • Learn", color = Color.White, fontSize = 12.sp)
+                                    Text("100+ hands-on electronics ideas", color = Color(0xFFB8C9D8), fontSize = 11.sp)
+                                }
+                                ProjectArtwork("CircuitCraft AI", "AI Robotics", Modifier.size(112.dp))
+                            }
+                        }
                         Spacer(Modifier.height(10.dp))
                         Text("START EXPLORING", color = Green, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         ProjectList(projects) { selected = it }
@@ -132,6 +144,29 @@ private fun CircuitCraftApp() {
 }
 
 @Composable
+private fun ProjectArtwork(title: String, category: String, modifier: Modifier = Modifier) {
+    val seed = (title + category).hashCode()
+    val palette = listOf(Color(0xFF14324A), Color(0xFF176B59), Color(0xFF263A70), Color(0xFF5A3C79), Color(0xFF275B72))
+    val base = palette[kotlin.math.abs(seed % palette.size)]
+    Canvas(modifier = modifier) {
+        val w = size.width; val h = size.height
+        drawRoundRect(brush = Brush.linearGradient(listOf(base, Color(0xFF101B32))), cornerRadius = androidx.compose.ui.geometry.CornerRadius(18f, 18f))
+        val cx = w * (0.48f + ((seed ushr 3) % 12) / 100f); val cy = h * 0.5f
+        val radius = kotlin.math.min(w, h) * 0.19f
+        drawCircle(Color(0xFF6EF0C0).copy(alpha = .16f), radius * 1.55f, androidx.compose.ui.geometry.Offset(cx, cy))
+        drawRoundRect(Color(0xFFB7FFE5), topLeft = androidx.compose.ui.geometry.Offset(cx-radius, cy-radius*.65f), size = androidx.compose.ui.geometry.Size(radius*2, radius*1.3f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(7f,7f), style = Stroke(width = 2.2f))
+        for (i in 0..4) {
+            val angle = (i * 1.2566f) + ((seed and 15) * .04f)
+            val x = cx + kotlin.math.cos(angle) * radius * 1.85f; val y = cy + kotlin.math.sin(angle) * radius * 1.45f
+            drawLine(Color(0xFF6EF0C0).copy(alpha=.85f), androidx.compose.ui.geometry.Offset(cx,cy), androidx.compose.ui.geometry.Offset(x,y), strokeWidth = 2f)
+            drawCircle(Color(0xFFFFD166), radius*.13f, androidx.compose.ui.geometry.Offset(x,y))
+        }
+        drawCircle(Color.White, radius*.18f, androidx.compose.ui.geometry.Offset(cx,cy))
+        drawCircle(Color(0xFF6EF0C0), radius*.1f, androidx.compose.ui.geometry.Offset(cx,cy))
+        for (i in 0..2) { val yy = h * (.16f + i*.12f); drawLine(Color.White.copy(alpha=.18f), androidx.compose.ui.geometry.Offset(w*.08f, yy), androidx.compose.ui.geometry.Offset(w*.25f, yy), strokeWidth=1.4f) }
+    }
+}
+@Composable
 private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
     var page by remember(items.size) { mutableStateOf(0) }
     val pageSize = 5
@@ -142,7 +177,7 @@ private fun ProjectList(items: List<Project>, onOpen: (Project) -> Unit) {
             Surface(color = Panel, shape = RoundedCornerShape(14.dp), shadowElevation = 1.dp,
                 modifier = Modifier.fillMaxWidth().clickable { onOpen(project) }) {
                 Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Image(painter = painterResource(id = R.drawable.project_illustration), contentDescription = "Project illustration", modifier = Modifier.width(92.dp).height(68.dp))
+                    ProjectArtwork(project.title, project.category, Modifier.width(92.dp).height(68.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(project.title, color = Color(0xFF17202A), fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
                     Text(project.category + " • " + project.level, color = Green, fontSize = 11.sp)
@@ -225,6 +260,7 @@ private fun numberedPinSteps(raw: String): String {
 private fun ProjectDetail(project: Project, isSaved: Boolean, onSave: (String) -> Unit) {
     val uriHandler = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        ProjectArtwork(project.title, project.category, Modifier.fillMaxWidth().height(128.dp))
         Text(project.title, color = Color(0xFF17202A), fontSize = 23.sp, fontWeight = FontWeight.Bold)
         Text("${project.category} • ${project.level}", color = Green)
         Text(project.summary, color = Muted)
