@@ -1,1 +1,1 @@
-Rebuild requested 2026-12-19: CircuitCraft header logo and separate per-component explanations covering purpose, why used, pins and safe connection notes across all 200 projects.
+Project artwork and LED circuit diagram update: 2026-12-19T12:00:00+05:30
