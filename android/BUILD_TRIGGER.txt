@@ -1,1 +1,1 @@
-Manual rebuild trigger for the CircuitCraft Android APK workflow.
+Manual APK rebuild requested on 2026-12-19. Trigger a fresh CircuitCraft Android debug APK build.
